@@ -1,0 +1,10 @@
+# FYP NIDS - Streamlit Dashboard Dependencies
+# Python Version: 3.11
+
+streamlit
+pandas
+numpy
+scikit-learn
+matplotlib
+joblib
+psutil

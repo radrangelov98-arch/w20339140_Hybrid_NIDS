@@ -1,0 +1,313 @@
+{
+  "random_seed": 42,
+  "files": {
+    "monday": "Monday-WorkingHours.pcap_ISCX.csv",
+    "tuesday": "Tuesday-WorkingHours.pcap_ISCX.csv",
+    "ddos": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+    "portscan": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv"
+  },
+  "counts": {
+    "benign_total": 25000,
+    "ddos_total": 12000,
+    "portscan_total": 12000,
+    "brute_total": 8000,
+    "train": 45600,
+    "val": 5700,
+    "test": 5700
+  },
+  "cbf": {
+    "threshold": 0.95,
+    "dropped": [
+      "total_backward_packets",
+      "total_length_of_bwd_packets",
+      "bwd_packet_length_mean",
+      "bwd_packet_length_std",
+      "fwd_iat_total",
+      "fwd_iat_mean",
+      "fwd_iat_max",
+      "fwd_iat_min",
+      "bwd_iat_mean",
+      "bwd_iat_min",
+      "fwd_packetss",
+      "max_packet_length",
+      "packet_length_mean",
+      "packet_length_std",
+      "packet_length_variance",
+      "syn_flag_count",
+      "ece_flag_count",
+      "average_packet_size",
+      "avg_fwd_segment_size",
+      "avg_bwd_segment_size",
+      "fwd_header_length1",
+      "subflow_fwd_packets",
+      "subflow_fwd_bytes",
+      "subflow_bwd_packets",
+      "subflow_bwd_bytes",
+      "act_data_pkt_fwd",
+      "idle_max",
+      "idle_min"
+    ]
+  },
+  "final_features": [
+    "ack_flag_count",
+    "active_max",
+    "active_mean",
+    "active_min",
+    "active_std",
+    "bwd_avg_bulk_rate",
+    "bwd_avg_bytesbulk",
+    "bwd_avg_packetsbulk",
+    "bwd_header_length",
+    "bwd_iat_max",
+    "bwd_iat_std",
+    "bwd_iat_total",
+    "bwd_packet_length_max",
+    "bwd_packet_length_min",
+    "bwd_packetss",
+    "bwd_psh_flags",
+    "bwd_urg_flags",
+    "cwe_flag_count",
+    "destination_port",
+    "downup_ratio",
+    "fin_flag_count",
+    "flow_bytess",
+    "flow_duration",
+    "flow_iat_max",
+    "flow_iat_mean",
+    "flow_iat_min",
+    "flow_iat_std",
+    "flow_packetss",
+    "fwd_avg_bulk_rate",
+    "fwd_avg_bytesbulk",
+    "fwd_avg_packetsbulk",
+    "fwd_header_length",
+    "fwd_iat_std",
+    "fwd_packet_length_max",
+    "fwd_packet_length_mean",
+    "fwd_packet_length_min",
+    "fwd_packet_length_std",
+    "fwd_psh_flags",
+    "fwd_urg_flags",
+    "idle_mean",
+    "idle_std",
+    "init_win_bytes_backward",
+    "init_win_bytes_forward",
+    "min_packet_length",
+    "min_seg_size_forward",
+    "psh_flag_count",
+    "rst_flag_count",
+    "total_fwd_packets",
+    "total_length_of_fwd_packets",
+    "urg_flag_count"
+  ],
+  "threshold": 0.84,
+  "targets": {
+    "min_f1": 0.85,
+    "max_fpr": 0.03
+  },
+  "targets_met": {
+    "F1>=0.85": true,
+    "FPR<=0.03": true
+  },
+  "metrics_test": {
+    "random_forest": {
+      "accuracy": 0.9843859649122807,
+      "precision": 1.0,
+      "recall": 0.9721875,
+      "f1": 0.9858976390429409,
+      "fpr": 0.0,
+      "tp": 3111,
+      "tn": 2500,
+      "fp": 0,
+      "fn": 89,
+      "auc": 0.9997927500000001
+    },
+    "decision_tree": {
+      "accuracy": 0.9866666666666667,
+      "precision": 0.9996801023672425,
+      "recall": 0.9765625,
+      "f1": 0.9879860891558647,
+      "fpr": 0.0004,
+      "tp": 3125,
+      "tn": 2499,
+      "fp": 1,
+      "fn": 75
+    }
+  },
+  "per_attack_metrics": {
+    "brute": {
+      "accuracy": 0.9742424242424242,
+      "precision": 1.0,
+      "recall": 0.89375,
+      "f1": 0.9438943894389439,
+      "fpr": 0.0,
+      "tp": 715,
+      "tn": 2500,
+      "fp": 0,
+      "fn": 85,
+      "auc": 0.9991730000000001
+    },
+    "ddos": {
+      "accuracy": 0.9989189189189189,
+      "precision": 1.0,
+      "recall": 0.9966666666666667,
+      "f1": 0.9983305509181971,
+      "fpr": 0.0,
+      "tp": 1196,
+      "tn": 2500,
+      "fp": 0,
+      "fn": 4,
+      "auc": 0.9999986666666667
+    },
+    "portscan": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp": 1200,
+      "tn": 2500,
+      "fp": 0,
+      "fn": 0,
+      "auc": 1.0
+    }
+  },
+  "ablation": {
+    "anomaly_only": {
+      "accuracy": 0.9843859649122807,
+      "precision": 1.0,
+      "recall": 0.9721875,
+      "f1": 0.9858976390429409,
+      "fpr": 0.0,
+      "tp": 3111,
+      "tn": 2500,
+      "fp": 0,
+      "fn": 89,
+      "auc": 0.9997927500000001
+    },
+    "hybrid_noisy_or": {
+      "accuracy": 0.9987719298245614,
+      "precision": 0.9990622069396686,
+      "recall": 0.99875,
+      "f1": 0.9989060790748555,
+      "fpr": 0.0012,
+      "tp": 3196,
+      "tn": 2497,
+      "fp": 3,
+      "fn": 4,
+      "auc": 0.999991
+    },
+    "rule_trigger_counts": {
+      "portscan": 1200,
+      "dos": 700,
+      "brute": 806
+    },
+    "rescued_by_rules": 85,
+    "rule_confidences": {
+      "portscan": 0.9,
+      "dos": 0.88,
+      "brute": 0.88
+    }
+  },
+  "fusion": {
+    "strategy": "noisy-or",
+    "formula": "final = 1 - (1 - anomaly_proba) * (1 - signature_confidence)",
+    "rule_confidences": {
+      "portscan": 0.9,
+      "dos": 0.88,
+      "brute": 0.88
+    }
+  },
+  "feature_importance_top15": [
+    {
+      "feature": "fwd_packet_length_max",
+      "importance": 0.1774750704839675
+    },
+    {
+      "feature": "fwd_packet_length_mean",
+      "importance": 0.1363430625277525
+    },
+    {
+      "feature": "total_length_of_fwd_packets",
+      "importance": 0.09489921629860282
+    },
+    {
+      "feature": "fwd_packet_length_std",
+      "importance": 0.08239109752264152
+    },
+    {
+      "feature": "destination_port",
+      "importance": 0.049685646867123096
+    },
+    {
+      "feature": "bwd_packet_length_max",
+      "importance": 0.04169625058451693
+    },
+    {
+      "feature": "init_win_bytes_forward",
+      "importance": 0.037737292402173835
+    },
+    {
+      "feature": "bwd_packetss",
+      "importance": 0.03699616457720649
+    },
+    {
+      "feature": "flow_iat_min",
+      "importance": 0.0332183714393614
+    },
+    {
+      "feature": "init_win_bytes_backward",
+      "importance": 0.03301399718506428
+    },
+    {
+      "feature": "fwd_packet_length_min",
+      "importance": 0.03089435713177184
+    },
+    {
+      "feature": "total_fwd_packets",
+      "importance": 0.02425435596164797
+    },
+    {
+      "feature": "min_packet_length",
+      "importance": 0.02027092767908193
+    },
+    {
+      "feature": "bwd_packet_length_min",
+      "importance": 0.01947549773936232
+    },
+    {
+      "feature": "flow_bytess",
+      "importance": 0.019275181859926094
+    }
+  ],
+  "hardware": {
+    "system": {
+      "python": "3.12.13",
+      "cpu": "x86_64",
+      "cores_logical": 2,
+      "cores_physical": 1,
+      "total_ram_gb": 12.67
+    },
+    "training": {
+      "dt_seconds": 1.026660680770874,
+      "rf_seconds": 25.55121421813965,
+      "rf_n_estimators": 300,
+      "train_rows": 45600,
+      "ram_delta_mb": 12.0234375
+    },
+    "inference": {
+      "test_rows": 5700,
+      "rf_seconds": 0.0860586166381836,
+      "rf_rows_per_sec": 66233.92546459957,
+      "dt_seconds": 0.0010004043579101562,
+      "dt_rows_per_sec": 5697696.091515729
+    },
+    "smb_target_hardware": {
+      "cpu_cores": 2,
+      "ram_gb": 8
+    },
+    "assessment": "Measured on the Colab runtime (~2 vCPU, 12 GB). RF inference processes well above 1000 flows per second on a dual-core budget, so the prototype meets the SMB lightweight constraint."
+  },
+  "timestamp_utc": "2026-04-22T12:47:13.276811+00:00",
+  "version": "phase1_v3_final"
+}
